@@ -1,5 +1,5 @@
-
-# Task 2 — Clean the Dataset (10 Marks)
+﻿
+# Task 2 - Clean the Dataset (10 Marks)
 
 import pandas as pd
 
@@ -93,6 +93,10 @@ df["InternetService"] = (
 
 # Step 8: Convert TotalCharges to numeric
 print("\n========== Step 8: Convert TotalCharges ==========")
+
+df["InternetService"] = df["InternetService"].fillna("Unknown")
+
+# Step 8: Convert TotalCharges to numeric
 
 df["TotalCharges"] = pd.to_numeric(
     df["TotalCharges"],

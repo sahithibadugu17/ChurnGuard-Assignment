@@ -1,8 +1,10 @@
-
+﻿
 import pandas as pd
 
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import Pipeline
 from sklearn.metrics import accuracy_score, classification_report
 
 
@@ -82,6 +84,9 @@ df["InternetService"] = (
     df["InternetService"].str.strip().str.lower().replace(internet_mapping)
 )
 
+
+# Handle missing InternetService values
+df["InternetService"] = df["InternetService"].fillna("Unknown")
 
 # Step 8: Convert TotalCharges
 print("\n========== Step 8: Convert TotalCharges ==========")
@@ -168,7 +173,10 @@ print("Testing data shape:", X_test.shape)
 # Step 16: Train Logistic Regression Model
 print("\n========== Step 16: Train Logistic Regression ==========")
 
-model = LogisticRegression(max_iter=1000)
+model = Pipeline([
+    ("scaler", StandardScaler()),
+    ("classifier", LogisticRegression(max_iter=2000))
+])
 model.fit(X_train, y_train)
 
 print("Model trained successfully!")
