@@ -6,3 +6,5 @@ env/
 .env
 .idea/
 .vscode/
+
+churnguard_data.csv
